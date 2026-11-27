@@ -539,3 +539,121 @@ html.visor-abierto{
     font-family: var(--font-mono);
     font-size: 0.8rem;
 }
+
+/* Categoría Juegos: imagen en la tarjeta del listado */
+.post-tarjeta-imagen{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 460 / 215;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Ficha de juego (posts/red-dead-redemption.html, fichaJuego.js) */
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.post-cuerpo .juego-portada{
+    margin-top: 0;
+}
+.juego-ficha{
+    margin: 2.5rem 0 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+}
+.post-cuerpo .juego-ficha h2{
+    margin-top: 0;
+}
+.juego-datos{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem 1.5rem;
+}
+.juego-datos dt{
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.juego-datos dd{
+    margin-top: 0.2rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+.juego-acciones{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+.juego-boton{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.juego-boton:hover,
+.juego-boton:focus-visible{
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+    transform: translateY(-2px);
+}
+.juego-boton img{
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+.juego-boton--secundario{
+    background: transparent;
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+}
+.juego-boton--secundario:hover,
+.juego-boton--secundario:focus-visible,
+.juego-boton--secundario[aria-expanded="true"]{
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.juego-requisitos{
+    margin-top: 1.5rem;
+}
+.juego-requisitos .post-tabla td:first-child{
+    width: 26%;
+}
+.juego-requisitos .post-nota{
+    margin-top: 1rem;
+}
+@media (max-width: 640px){
+    .juego-ficha{
+        padding: 1.25rem 1rem;
+    }
+    .juego-boton{
+        flex: 1 1 100%;
+    }
+}
